@@ -133,7 +133,9 @@ def banner():
 <text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="32" font-weight="800" letter-spacing="2.5" fill="#B06CFF" filter="url(#glow)" opacity="0.75" data-pulse="3.2">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="32" font-weight="800" letter-spacing="2.5" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <rect x="590" y="196" width="100" height="2" rx="1" fill="url(#ln)"/>
-<text x="640" y="236" text-anchor="middle" font-family="{SANS}" font-size="18" fill="#9AA6C4">Building Intelligent Systems at the Intersection of AI, Finance &amp; Quantum Computing.</text>
+<clipPath id="subclip"><rect x="262" y="212" width="0" height="34"><animate attributeName="width" values="0;760;760;760" keyTimes="0;0.35;0.9;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>
+<g clip-path="url(#subclip)"><text x="640" y="236" text-anchor="middle" font-family="{SANS}" font-size="18" fill="#9AA6C4">Building Intelligent Systems at the Intersection of AI, Finance &amp; Quantum Computing.</text></g>
+<rect x="262" y="216" width="2.5" height="24" fill="#7DF9FF"><animate attributeName="x" values="262;1022;1022;1022" keyTimes="0;0.35;0.9;1" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.36;0.4;1" dur="8s" repeatCount="indefinite"/></rect>
 <rect width="{W}" height="{H}" fill="url(#scan)"/>
 <rect y="-60" width="{W}" height="60" fill="url(#sweep)"><animate attributeName="y" values="-60;{H}" dur="5s" repeatCount="indefinite"/></rect>
 <g fill="none" stroke-width="2" stroke-linecap="square">
@@ -220,20 +222,21 @@ def panel(h, body, label):
 
 
 def headers():
-    for key, title in [("about", "ABOUT"), ("tech", "TECHNOLOGY"), ("projects", "FEATURED PROJECTS"),
-                       ("research", "RESEARCH & PUBLICATIONS"), ("activity", "GITHUB ACTIVITY"), ("connect", "CONNECT")]:
-        tw = measure(title, ORB, 15, 700, 4)
-        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{PW}" height="52" viewBox="0 0 {PW} 52" role="img" aria-label="{escape(title.title())}">{PANEL_DEFS}
+    for n, (key, title) in enumerate([("about", "About"), ("tech", "Technology"), ("projects", "Featured Projects"),
+                       ("research", "Research & Publications"), ("activity", "GitHub Activity"), ("connect", "Connect")], 1):
+        tw = measure(title, SANS, 24, 700, -0.4) + 58
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{PW}" height="52" viewBox="0 0 {PW} 52" role="img" aria-label="{escape(title)}">{PANEL_DEFS}
 <defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.7"/><stop offset="1" stop-color="#F43F9E" stop-opacity="0"/></linearGradient></defs>
 <rect x="0.5" y="0.5" width="{PW - 1}" height="51" rx="10" fill="#070B1F" stroke="#232C55"/>
 <rect x="0" y="14" width="4" height="24" rx="2" fill="url(#b)"/>
-<text x="24" y="31" font-family="{ORB}" font-size="15" font-weight="700" letter-spacing="4" fill="#E6EBFF">{escape(title)}</text>
+<text x="24" y="31" font-family="{MONO}" font-size="12" letter-spacing="1.5" fill="#22D3EE">{n:02d}</text>
+<text x="58" y="35" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#F4F6FF">{escape(title)}</text>
 <rect x="{24 + tw + 18:.0f}" y="25.5" width="{PW - 24 - tw - 18 - 24:.0f}" height="1" fill="url(#f)"/></svg>'''
         (OUT / f"hdr-{key}.svg").write_text(outline(svg), encoding="utf-8")
 
 
 ABOUT = [
-    "I build AI systems for finance and economics. My work spans machine learning and reinforcement learning for markets, large-language-model agents, computable general equilibrium modelling, and the web applications that put these tools in front of users. I work at Black Iron Quantum AI, where research prototypes become working software.",
+    "My work spans machine learning and reinforcement learning for markets, large-language-model agents, computable general equilibrium modelling, and the web applications that put these tools in front of users. I work at Black Iron Quantum AI, where research prototypes become working software.",
     "Right now I am interested in three questions: how far reinforcement-learning agents can beat simple benchmarks once costs and survivorship bias are handled honestly, how agentic LLM systems can monitor financial filings, and how economy-wide models help explain shocks to import-dependent economies such as Pakistan's. I am also learning quantum computing with Qiskit.",
 ]
 TECH = [
@@ -257,7 +260,9 @@ RESEARCH = [
 
 def panels():
     # about
-    body, y = '<rect x="28" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>', 46
+    body, y = '<rect x="28" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>', 56
+    body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="30" font-weight="700" letter-spacing="-0.6" fill="url(#b)">I build AI systems for finance and economics.</text>'
+    y += 36
     for para in ABOUT:
         for ln in wrap(para, SANS, 15.5, PW - 64):
             body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="15.5" fill="#C3CCE6">{escape(ln)}</text>'
@@ -268,7 +273,7 @@ def panels():
     body, y = '<rect x="28" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>', 36
     for cat, col, items in TECH:
         body += f'<text x="32" y="{y + 15}" font-family="{MONO}" font-size="11" letter-spacing="2" fill="{col}">{escape(cat)}</text>'
-        x = 214
+        x = 236
         for it in items:
             w = measure(it, MONO, 12.5) + 22
             body += (f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="26" rx="13" fill="#141B3A" stroke="{col}" stroke-opacity="0.55"/>'
@@ -278,15 +283,15 @@ def panels():
     (OUT / "panel-tech.svg").write_text(panel(y + 4, body, "Technology: " + "; ".join(c.title() for c, _, _ in TECH)), encoding="utf-8")
     # research rows
     for key, title, area, status in RESEARCH:
-        tl = wrap(title, SANS, 16, PW - 64, 600)
+        tl = wrap(title, SANS, 18, PW - 64, 700)
         sl = wrap(status, SANS, 13, PW - 64)
         body = '<rect x="0" y="14" width="4" height="%d" rx="2" fill="url(#b)"/>' % 40
         y = 34
         body += f'<text x="32" y="{y}" font-family="{MONO}" font-size="10.5" letter-spacing="2" fill="#22D3EE">{escape(area)}</text>'
         y += 26
         for ln in tl:
-            body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="16" font-weight="600" fill="#F1F4FF">{escape(ln)}</text>'
-            y += 23
+            body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#F1F4FF">{escape(ln)}</text>'
+            y += 25
         y += 1
         for ln in sl:
             body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="13" fill="#9AA6C4">{escape(ln)}</text>'

@@ -33,7 +33,7 @@ def _role(family, size, weight):
         return "game", min(max(weight, 400), 900)
     if "Mono" in family or "Consolas" in family:
         return "mono", min(max(weight, 400), 700)
-    if weight >= 600 and size >= 20:
+    if weight >= 600 and size >= 18:
         return "display", min(weight, 700)
     return "body", min(max(weight, 400), 700)
 
