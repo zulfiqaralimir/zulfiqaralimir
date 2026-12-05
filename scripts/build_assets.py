@@ -6,7 +6,7 @@ Edit PROJECTS below to change a card; text is plain SVG, no external fonts.
 from pathlib import Path
 from xml.sax.saxutils import escape
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
-from textpath import outline
+from textpath import outline, measure
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
@@ -178,7 +178,7 @@ def card(p):
         w = int(len(t) * 6.9 + 20)
         tags += (f'<rect x="{x}" y="132" width="{w}" height="22" rx="11" fill="#141B33" stroke="#2A3566" stroke-width="1"/>'
                  f'<text x="{x + w / 2}" y="147" text-anchor="middle" font-family="{MONO}" font-size="11" fill="#AFC0FF">{escape(t)}</text>')
-        x += w + 8
+        x += w + 6
     desc = "".join(f'<text x="24" y="{92 + i * 20}" font-family="{SANS}" font-size="13.5" fill="#9AA6C4">{escape(l)}</text>'
                    for i, l in enumerate(p["desc"]))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(p['title'])}">
@@ -197,9 +197,106 @@ def card(p):
     (OUT / f"{p['file']}.svg").write_text(outline(svg), encoding="utf-8")
 
 
+# ---------- dark section panels (GitHub cannot set a page background) ----------
+PW = 830
+PANEL_DEFS = f'''<defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D1530"/><stop offset="1" stop-color="#170F3C"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F43F9E"/></linearGradient></defs>'''
+
+
+def wrap(text, family, size, width, weight=400):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if measure(t, family, size, weight) <= width or not cur:
+            cur = t
+        else:
+            lines.append(cur); cur = w
+    return lines + [cur]
+
+
+def panel(h, body, label):
+    return outline(f'''<svg xmlns="http://www.w3.org/2000/svg" width="{PW}" height="{h}" viewBox="0 0 {PW} {h}" role="img" aria-label="{escape(label)}">{PANEL_DEFS}
+<rect x="0.5" y="0.5" width="{PW - 1}" height="{h - 1}" rx="12" fill="url(#c)" stroke="#232C55"/>{body}</svg>''')
+
+
+def headers():
+    for key, title in [("about", "ABOUT"), ("tech", "TECHNOLOGY"), ("projects", "FEATURED PROJECTS"),
+                       ("research", "RESEARCH & PUBLICATIONS"), ("activity", "GITHUB ACTIVITY"), ("connect", "CONNECT")]:
+        tw = measure(title, ORB, 15, 700, 4)
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{PW}" height="52" viewBox="0 0 {PW} 52" role="img" aria-label="{escape(title.title())}">{PANEL_DEFS}
+<defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.7"/><stop offset="1" stop-color="#F43F9E" stop-opacity="0"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="{PW - 1}" height="51" rx="10" fill="#070B1F" stroke="#232C55"/>
+<rect x="0" y="14" width="4" height="24" rx="2" fill="url(#b)"/>
+<text x="24" y="31" font-family="{ORB}" font-size="15" font-weight="700" letter-spacing="4" fill="#E6EBFF">{escape(title)}</text>
+<rect x="{24 + tw + 18:.0f}" y="25.5" width="{PW - 24 - tw - 18 - 24:.0f}" height="1" fill="url(#f)"/></svg>'''
+        (OUT / f"hdr-{key}.svg").write_text(outline(svg), encoding="utf-8")
+
+
+ABOUT = [
+    "I build AI systems for finance and economics. My work spans machine learning and reinforcement learning for markets, large-language-model agents, computable general equilibrium modelling, and the web applications that put these tools in front of users. I work at Black Iron Quantum AI, where research prototypes become working software.",
+    "Right now I am interested in three questions: how far reinforcement-learning agents can beat simple benchmarks once costs and survivorship bias are handled honestly, how agentic LLM systems can monitor financial filings, and how economy-wide models help explain shocks to import-dependent economies such as Pakistan's. I am also learning quantum computing with Qiskit.",
+]
+TECH = [
+    ("PROGRAMMING", "#22D3EE", ["Python", "C++", "C", "JavaScript", "TypeScript", "Rust", "Solidity", "SQL"]),
+    ("AI / MACHINE LEARNING", "#8B5CF6", ["PyTorch", "JAX", "Hugging Face", "Scikit-learn"]),
+    ("QUANTITATIVE FINANCE", "#F43F9E", ["Pandas", "NumPy", "Matplotlib", "TradingView", "Financial Modeling"]),
+    ("QUANTUM COMPUTING", "#8B5CF6", ["Qiskit"]),
+    ("DEVELOPMENT", "#22D3EE", ["React", "Node.js", "Next.js", "AWS", "Vercel", "Git", "GitHub"]),
+]
+RESEARCH = [
+    ("research-hormuz", "Energy Shocks in an Import-Dependent Economy: A CGE Assessment of a Strait of Hormuz Disruption for Pakistan",
+     "ECONOMY-WIDE MODELLING", "First full draft complete; target journal not yet chosen"),
+    ("research-rivalry", "Strategic Technologies, Industrial Policy, and the Geometry of Global Rivalry",
+     "NETWORK ANALYSIS \u00b7 AGENTIC AI GOVERNANCE", "Replication code available; prepared for a Structural Change and Economic Dynamics special issue"),
+    ("research-psx", "PSX KSE-30 reinforcement-learning study",
+     "REINFORCEMENT LEARNING \u00b7 PORTFOLIOS", "Ongoing research repository with a documented data audit and survivorship-bias caveats"),
+    ("research-options", "Pricing Options in Illiquid Markets: Risk-Neutral Valuation with Computational and Algorithmic Trading Models",
+     "QUANTITATIVE FINANCE \u00b7 OPTION PRICING", "Code archived on Zenodo, DOI 10.5281/zenodo.17381739"),
+]
+
+
+def panels():
+    # about
+    body, y = '<rect x="28" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>', 46
+    for para in ABOUT:
+        for ln in wrap(para, SANS, 15.5, PW - 64):
+            body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="15.5" fill="#C3CCE6">{escape(ln)}</text>'
+            y += 26
+        y += 10
+    (OUT / "panel-about.svg").write_text(panel(y - 4, body, "About"), encoding="utf-8")
+    # tech
+    body, y = '<rect x="28" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>', 36
+    for cat, col, items in TECH:
+        body += f'<text x="32" y="{y + 15}" font-family="{MONO}" font-size="11" letter-spacing="2" fill="{col}">{escape(cat)}</text>'
+        x = 214
+        for it in items:
+            w = measure(it, MONO, 12.5) + 22
+            body += (f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="26" rx="13" fill="#141B3A" stroke="{col}" stroke-opacity="0.55"/>'
+                     f'<text x="{x + w / 2:.1f}" y="{y + 17.5}" text-anchor="middle" font-family="{MONO}" font-size="12.5" fill="#DCE4FF">{escape(it)}</text>')
+            x += w + 6
+        y += 46
+    (OUT / "panel-tech.svg").write_text(panel(y + 4, body, "Technology: " + "; ".join(c.title() for c, _, _ in TECH)), encoding="utf-8")
+    # research rows
+    for key, title, area, status in RESEARCH:
+        tl = wrap(title, SANS, 16, PW - 64, 600)
+        sl = wrap(status, SANS, 13, PW - 64)
+        body = '<rect x="0" y="14" width="4" height="%d" rx="2" fill="url(#b)"/>' % 40
+        y = 34
+        body += f'<text x="32" y="{y}" font-family="{MONO}" font-size="10.5" letter-spacing="2" fill="#22D3EE">{escape(area)}</text>'
+        y += 26
+        for ln in tl:
+            body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="16" font-weight="600" fill="#F1F4FF">{escape(ln)}</text>'
+            y += 23
+        y += 1
+        for ln in sl:
+            body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="13" fill="#9AA6C4">{escape(ln)}</text>'
+            y += 20
+        (OUT / f"{key}.svg").write_text(panel(y + 6, body, title + ". " + status), encoding="utf-8")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    banner(); divider()
+    banner(); divider(); headers(); panels()
     for p in PROJECTS:
         card(p)
     print("assets written to", OUT)

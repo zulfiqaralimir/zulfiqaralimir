@@ -6,59 +6,15 @@
 
 </div>
 
-<img src="assets/divider.svg" alt="" width="100%">
+## <img src="assets/hdr-about.svg" alt="About" width="100%">
 
-## About
+<img src="assets/panel-about.svg" alt="About: I build AI systems for finance and economics, spanning machine learning, reinforcement learning, LLM agents and economy-wide modelling, at Black Iron Quantum AI." width="100%">
 
-I build AI systems for finance and economics. My work spans machine learning and reinforcement learning for markets, large-language-model agents, computable general equilibrium modelling, and the web applications that put these tools in front of users. I am founder-side at **Black Iron Quantum AI**, where research prototypes become working software.
+## <img src="assets/hdr-tech.svg" alt="Technology" width="100%">
 
-Right now I am interested in three questions: how far reinforcement-learning agents can beat simple benchmarks once costs and survivorship bias are handled honestly, how agentic LLM systems can monitor financial filings, and how economy-wide models help explain shocks to import-dependent economies such as Pakistan's. I am also learning quantum computing with Qiskit.
+<img src="assets/panel-tech.svg" alt="Technology: Python, C++, C, JavaScript, TypeScript, Rust, Solidity, SQL; PyTorch, JAX, Hugging Face, Scikit-learn; Pandas, NumPy, Matplotlib, TradingView, Financial Modeling; Qiskit; React, Node.js, Next.js, AWS, Vercel, Git, GitHub" width="100%">
 
-<img src="assets/divider.svg" alt="" width="100%">
-
-## Technology
-
-<table>
-<tr><td width="190"><b>Programming</b></td><td>
-<img src="https://img.shields.io/badge/Python-1B2550?style=flat-square&logo=python&logoColor=AFC0FF" alt="Python">
-<img src="https://img.shields.io/badge/C++-1B2550?style=flat-square&logo=cplusplus&logoColor=AFC0FF" alt="C++">
-<img src="https://img.shields.io/badge/C-1B2550?style=flat-square&logo=c&logoColor=AFC0FF" alt="C">
-<img src="https://img.shields.io/badge/JavaScript-1B2550?style=flat-square&logo=javascript&logoColor=AFC0FF" alt="JavaScript">
-<img src="https://img.shields.io/badge/TypeScript-1B2550?style=flat-square&logo=typescript&logoColor=AFC0FF" alt="TypeScript">
-<img src="https://img.shields.io/badge/Rust-1B2550?style=flat-square&logo=rust&logoColor=AFC0FF" alt="Rust">
-<img src="https://img.shields.io/badge/Solidity-1B2550?style=flat-square&logo=solidity&logoColor=AFC0FF" alt="Solidity">
-<img src="https://img.shields.io/badge/SQL-1B2550?style=flat-square&logo=postgresql&logoColor=AFC0FF" alt="SQL">
-</td></tr>
-<tr><td><b>AI / Machine Learning</b></td><td>
-<img src="https://img.shields.io/badge/PyTorch-2E1F6B?style=flat-square&logo=pytorch&logoColor=C9B8FF" alt="PyTorch">
-<img src="https://img.shields.io/badge/JAX-2E1F6B?style=flat-square&logo=jax&logoColor=C9B8FF" alt="JAX">
-<img src="https://img.shields.io/badge/Hugging_Face-2E1F6B?style=flat-square&logo=huggingface&logoColor=C9B8FF" alt="Hugging Face">
-<img src="https://img.shields.io/badge/scikit--learn-2E1F6B?style=flat-square&logo=scikitlearn&logoColor=C9B8FF" alt="scikit-learn">
-</td></tr>
-<tr><td><b>Quantitative Finance</b></td><td>
-<img src="https://img.shields.io/badge/Pandas-1B2550?style=flat-square&logo=pandas&logoColor=AFC0FF" alt="Pandas">
-<img src="https://img.shields.io/badge/NumPy-1B2550?style=flat-square&logo=numpy&logoColor=AFC0FF" alt="NumPy">
-<img src="https://img.shields.io/badge/Matplotlib-1B2550?style=flat-square&logo=plotly&logoColor=AFC0FF" alt="Matplotlib">
-<img src="https://img.shields.io/badge/TradingView-1B2550?style=flat-square&logo=tradingview&logoColor=AFC0FF" alt="TradingView">
-<img src="https://img.shields.io/badge/Financial_Modeling-1B2550?style=flat-square" alt="Financial Modeling">
-</td></tr>
-<tr><td><b>Quantum Computing</b></td><td>
-<img src="https://img.shields.io/badge/Qiskit-2E1F6B?style=flat-square&logo=qiskit&logoColor=C9B8FF" alt="Qiskit">
-</td></tr>
-<tr><td><b>Development</b></td><td>
-<img src="https://img.shields.io/badge/React-1B2550?style=flat-square&logo=react&logoColor=AFC0FF" alt="React">
-<img src="https://img.shields.io/badge/Node.js-1B2550?style=flat-square&logo=nodedotjs&logoColor=AFC0FF" alt="Node.js">
-<img src="https://img.shields.io/badge/Next.js-1B2550?style=flat-square&logo=nextdotjs&logoColor=AFC0FF" alt="Next.js">
-<img src="https://img.shields.io/badge/AWS-1B2550?style=flat-square&logo=amazonwebservices&logoColor=AFC0FF" alt="AWS">
-<img src="https://img.shields.io/badge/Vercel-1B2550?style=flat-square&logo=vercel&logoColor=AFC0FF" alt="Vercel">
-<img src="https://img.shields.io/badge/Git-1B2550?style=flat-square&logo=git&logoColor=AFC0FF" alt="Git">
-<img src="https://img.shields.io/badge/GitHub-1B2550?style=flat-square&logo=github&logoColor=AFC0FF" alt="GitHub">
-</td></tr>
-</table>
-
-<img src="assets/divider.svg" alt="" width="100%">
-
-## Featured Projects
+## <img src="assets/hdr-projects.svg" alt="Featured Projects" width="100%">
 
 <table>
 <tr>
@@ -71,24 +27,18 @@ Right now I am interested in three questions: how far reinforcement-learning age
 </tr>
 </table>
 
-<img src="assets/divider.svg" alt="" width="100%">
-
-## Research & Publications
+## <img src="assets/hdr-research.svg" alt="Research and Publications" width="100%">
 
 Focus areas: **financial engineering** · **AI and large language models** · **quantitative finance** · **financial system stability** · **machine learning and reinforcement learning**
 
-| Work | Area | Status |
-|---|---|---|
-| [Energy Shocks in an Import-Dependent Economy: A CGE Assessment of a Strait of Hormuz Disruption for Pakistan](https://github.com/zulfiqaralimir/hormuz-cge-pakistan) | Economy-wide modelling, energy economics | First full draft complete; target journal not yet chosen |
-| [Strategic Technologies, Industrial Policy, and the Geometry of Global Rivalry](https://github.com/zulfiqaralimir/strategic-tech-rivalry) | Network analysis, agentic AI governance | Replication code available; prepared for a *Structural Change and Economic Dynamics* special issue |
-| [PSX KSE-30 reinforcement-learning study](https://github.com/zulfiqaralimir/psx-rl-portfolio) | Reinforcement learning, portfolio allocation | Ongoing research repository with documented data audit and survivorship-bias caveats |
-| Pricing Options in Illiquid Markets: Risk-Neutral Valuation with Computational and Algorithmic Trading Models | Quantitative finance, option pricing | Code archived on Zenodo: [10.5281/zenodo.17381739](https://doi.org/10.5281/zenodo.17381739) |
+<a href="https://github.com/zulfiqaralimir/hormuz-cge-pakistan"><img src="assets/research-hormuz.svg" alt="Energy Shocks in an Import-Dependent Economy: CGE assessment of a Strait of Hormuz disruption for Pakistan. First full draft complete." width="100%"></a>
+<a href="https://github.com/zulfiqaralimir/strategic-tech-rivalry"><img src="assets/research-rivalry.svg" alt="Strategic Technologies, Industrial Policy, and the Geometry of Global Rivalry. Replication code available." width="100%"></a>
+<a href="https://github.com/zulfiqaralimir/psx-rl-portfolio"><img src="assets/research-psx.svg" alt="PSX KSE-30 reinforcement-learning study. Ongoing research repository." width="100%"></a>
+<a href="https://doi.org/10.5281/zenodo.17381739"><img src="assets/research-options.svg" alt="Pricing Options in Illiquid Markets. Code archived on Zenodo." width="100%"></a>
 
 <sub>Statuses reflect repository contents at the time of writing. No paper listed here is claimed as peer-reviewed or published unless stated.</sub>
 
-<img src="assets/divider.svg" alt="" width="100%">
-
-## GitHub Activity
+## <img src="assets/hdr-activity.svg" alt="GitHub Activity" width="100%">
 
 <div align="center">
 <table>
@@ -103,9 +53,7 @@ Focus areas: **financial engineering** · **AI and large language models** · **
 
 <sub>The two cards above are generated by [`scripts/update_stats.py`](scripts/update_stats.py) and refreshed by a GitHub Action weekly.</sub>
 
-<img src="assets/divider.svg" alt="" width="100%">
-
-## Connect
+## <img src="assets/hdr-connect.svg" alt="Connect" width="100%">
 
 <a href="https://www.linkedin.com/in/zulfiqar-ali-mir/"><img src="https://img.shields.io/badge/LinkedIn-zulfiqar--ali--mir-1B2550?style=for-the-badge&logo=linkedin&logoColor=AFC0FF" alt="LinkedIn"></a>
 <a href="https://github.com/zulfiqaralimir"><img src="https://img.shields.io/badge/GitHub-zulfiqaralimir-1B2550?style=for-the-badge&logo=github&logoColor=AFC0FF" alt="GitHub"></a>

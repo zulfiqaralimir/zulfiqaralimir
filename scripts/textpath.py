@@ -67,3 +67,10 @@ def _outline(attrs, text):
 
 def outline(svg):
     return re.sub(r"<text ([^>]*)>(.*?)</text>", lambda m: _outline(m.group(1), m.group(2)), svg, flags=re.S)
+
+
+def measure(text, family, size, weight=400, ls=0):
+    """Width in px of text set in the font that outline() would pick."""
+    role, w = _role(family, size, weight)
+    _, cmap, _, hmtx, upem = _font(role, w)
+    return sum(hmtx[cmap.get(ord(c), ".notdef")][0] * size / upem + ls for c in text)
