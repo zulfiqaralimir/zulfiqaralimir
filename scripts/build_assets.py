@@ -12,6 +12,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
 MONO = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 BLUE, VIOLET = "#4F8CFF", "#8B5CF6"
+ORB = "Orbitron,sans-serif"
 
 import math
 
@@ -114,6 +115,9 @@ def banner():
 <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.16"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></linearGradient>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8FA3FF" stroke-opacity="0.06" stroke-width="1"/></pattern>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.7" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity="0.28"/></pattern>
+<linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF9FF" stop-opacity="0"/><stop offset="0.5" stop-color="#7DF9FF" stop-opacity="0.10"/><stop offset="1" stop-color="#7DF9FF" stop-opacity="0"/></linearGradient>
+<filter id="glow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
 <mask id="m"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
 </defs>
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
@@ -128,10 +132,18 @@ def banner():
 <text x="36" y="216" font-family="{MONO}" font-size="13" fill="#46C9E0">attn = softmax(QK/√d)V</text>
 <text x="1244" y="196" text-anchor="end" font-family="{MONO}" font-size="13" fill="#F06CB0">dS = μS dt + σS dW</text>
 <text x="1244" y="216" text-anchor="end" font-family="{MONO}" font-size="13" fill="#F06CB0">|ψ⟩ = α|0⟩ + β|1⟩</text>
-<text x="640" y="112" text-anchor="middle" font-family="{MONO}" font-size="14" letter-spacing="7" fill="{BLUE}">ZULFIQAR ALI MIR</text>
-<text x="640" y="172" text-anchor="middle" font-family="{SANS}" font-size="43" font-weight="700" letter-spacing="3" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
+<text x="640" y="104" text-anchor="middle" font-family="{ORB}" font-size="12" font-weight="600" letter-spacing="8" fill="#7DF9FF">PLAYER ONE // ZULFIQAR ALI MIR</text>
+<text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="32" font-weight="800" letter-spacing="2.5" fill="#B06CFF" filter="url(#glow)" opacity="0.75" data-pulse="3.2">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
+<text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="32" font-weight="800" letter-spacing="2.5" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <rect x="590" y="196" width="100" height="2" rx="1" fill="url(#ln)"/>
 <text x="640" y="236" text-anchor="middle" font-family="{SANS}" font-size="18" fill="#9AA6C4">Building Intelligent Systems at the Intersection of AI, Finance &amp; Quantum Computing.</text>
+<rect width="{W}" height="{H}" fill="url(#scan)"/>
+<rect y="-60" width="{W}" height="60" fill="url(#sweep)"><animate attributeName="y" values="-60;{H}" dur="5s" repeatCount="indefinite"/></rect>
+<g fill="none" stroke-width="2" stroke-linecap="square">
+<path d="M10 40V10H40" stroke="#22D3EE"/><path d="M{W-40} 10H{W-10}V40" stroke="#F43F9E"/>
+<path d="M10 {H-40}V{H-10}H40" stroke="#22D3EE"/><path d="M{W-40} {H-10}H{W-10}V{H-40}" stroke="#F43F9E"/></g>
+<text x="52" y="26" font-family="{ORB}" font-size="10" font-weight="600" letter-spacing="3" fill="#46C9E0">AI // CORE</text>
+<text x="{W-52}" y="26" text-anchor="end" font-family="{ORB}" font-size="10" font-weight="600" letter-spacing="3" fill="#F06CB0">QUANT // CORE</text>
 </svg>'''
     (OUT / "banner.svg").write_text(outline(svg), encoding="utf-8")
 
@@ -145,17 +157,19 @@ def divider():
     (OUT / "divider.svg").write_text(outline(svg), encoding="utf-8")
 
 
+ICONS = {'flame': '<path d="M16 3c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3 0-4-1-7 1-11z"/>', 'candles': '<path d="M8 5v22M16 3v24M24 7v20"/><rect x="5.5" y="10" width="5" height="9" rx="1"/><rect x="13.5" y="8" width="5" height="12" rx="1"/><rect x="21.5" y="12" width="5" height="8" rx="1"/>', 'gold': '<path d="M4 24l4-9h16l4 9z"/><path d="M10 15l2-6h8l2 6"/>', 'chip': '<rect x="8" y="8" width="16" height="16" rx="3"/><circle cx="16" cy="16" r="3"/><path d="M12 4v4M20 4v4M12 24v4M20 24v4M4 12h4M4 20h4M24 12h4M24 20h4"/>'}
+
 PROJECTS = [
-    dict(file="card-firepulse", cat="GEOSPATIAL AI", title="FirePulse AI",
+    dict(file="card-firepulse", icon="flame", cat="GEOSPATIAL AI", title="FirePulse AI",
          desc=["Satellite-based wildfire intelligence and", "visualization platform."],
          tags=["Python", "TypeScript", "MapLibre", "NASA data"], foot="Private repository"),
-    dict(file="card-quant-rl", cat="REINFORCEMENT LEARNING", title="Quantitative Trading Research",
+    dict(file="card-quant-rl", icon="candles", cat="REINFORCEMENT LEARNING", title="Quantitative Trading Research",
          desc=["RL trading agents (PPO, A2C, DDPG) tested against", "classical baselines on PSX equities."],
          tags=["Python", "stable-baselines3", "Custom environments"], foot="View repository  →"),
-    dict(file="card-flux-gold", cat="FINANCIAL ANALYTICS", title="Flux Gold Analyser",
+    dict(file="card-flux-gold", icon="gold", cat="FINANCIAL ANALYTICS", title="Flux Gold Analyser",
          desc=["Gold price tracking and financial analytics", "application with live data, charts and news."],
          tags=["JavaScript", "Chart.js", "Vercel"], foot="View repository  →"),
-    dict(file="card-gulf-swf", cat="AGENTIC AI", title="Gulf SWF Filing Agent",
+    dict(file="card-gulf-swf", icon="chip", cat="AGENTIC AI", title="Gulf SWF Filing Agent",
          desc=["Gemini-powered agent that monitors Gulf sovereign", "wealth fund SEC filings via MongoDB MCP."],
          tags=["Python", "Gemini", "MongoDB", "Google ADK"], foot="View repository  →"),
 ]
@@ -178,6 +192,7 @@ def card(p):
 </defs>
 <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="url(#c)" stroke="#232C55"/>
 <rect x="24" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>
+<g transform="translate(358,18)" fill="none" stroke="url(#b)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[p['icon']]}</g>
 <text x="24" y="34" font-family="{MONO}" font-size="10.5" letter-spacing="2.2" fill="{BLUE}">{escape(p['cat'])}</text>
 <text x="24" y="64" font-family="{SANS}" font-size="21" font-weight="700" fill="#F1F4FF">{escape(p['title'])}</text>
 {desc}{tags}

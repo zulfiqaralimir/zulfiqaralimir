@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 FONTS = Path(__file__).resolve().parent / "fonts"
-FILES = {"display": "SpaceGrotesk[wght].ttf", "body": "Inter[opsz,wght].ttf", "mono": "JetBrainsMono[wght].ttf"}
+FILES = {"display": "SpaceGrotesk[wght].ttf", "body": "Inter[opsz,wght].ttf", "mono": "JetBrainsMono[wght].ttf", "game": "Orbitron[wght].ttf"}
 _cache = {}
 
 
@@ -29,6 +29,8 @@ def _font(role, weight):
 
 
 def _role(family, size, weight):
+    if "Orbitron" in family:
+        return "game", min(max(weight, 400), 900)
     if "Mono" in family or "Consolas" in family:
         return "mono", min(max(weight, 400), 700)
     if weight >= 600 and size >= 20:
@@ -58,7 +60,9 @@ def _outline(attrs, text):
         gs[n].draw(TransformPen(pen, (sc, 0, 0, -sc, x, y)))
         x += hmtx[n][0] * sc + ls
     label = html.escape(text, quote=True)
-    return f'<path d="{pen.getCommands()}" fill="{a.get("fill", "#000")}"><title>{label}</title></path>'
+    pulse = f'<animate attributeName="opacity" values="0.35;0.95;0.35" dur="{a["data-pulse"]}s" repeatCount="indefinite"/>' if "data-pulse" in a else ""
+    extra = "".join(f' {k}="{a[k]}"' for k in ("filter", "opacity") if k in a)
+    return f'<path d="{pen.getCommands()}" fill="{a.get("fill", "#000")}"{extra}><title>{label}</title>{pulse}</path>'
 
 
 def outline(svg):
