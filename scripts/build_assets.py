@@ -118,6 +118,7 @@ def banner():
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity="0.28"/></pattern>
 <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF9FF" stop-opacity="0"/><stop offset="0.5" stop-color="#7DF9FF" stop-opacity="0.10"/><stop offset="1" stop-color="#7DF9FF" stop-opacity="0"/></linearGradient>
 <filter id="glow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+<linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="515" y1="0" x2="765" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F43F9E"/></linearGradient>
 <mask id="m"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
 </defs>
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
@@ -126,12 +127,8 @@ def banner():
 <polygon points="{area}" fill="url(#ar)"/>
 <polyline points="{line}" fill="none" stroke="url(#ln)" stroke-width="1.6" stroke-linejoin="round"/>
 <g stroke-width="1.3">{candles}</g>
-{sphere(1195, 112, 68, "#F43F9E", 40)}
-{sphere(92, 100, 56, "#22D3EE", 52, n=28, phase=1.2, tilt=-0.4)}
-<text x="36" y="196" font-family="{MONO}" font-size="13" fill="#46C9E0">f(x) = σ(Wx + b)</text>
-<text x="36" y="216" font-family="{MONO}" font-size="13" fill="#46C9E0">attn = softmax(QK/√d)V</text>
-<text x="1244" y="196" text-anchor="end" font-family="{MONO}" font-size="13" fill="#F06CB0">dS = μS dt + σS dW</text>
-<text x="1244" y="216" text-anchor="end" font-family="{MONO}" font-size="13" fill="#F06CB0">|ψ⟩ = α|0⟩ + β|1⟩</text>
+<g opacity="0.9">{sphere(640, 150, 125, "url(#rb)", 60, n=48, k=3)}</g>
+<text x="640" y="262" text-anchor="middle" font-family="{MONO}" font-size="12.5" letter-spacing="0.5" fill="#9C8CF0">f(x) = σ(Wx + b)   ×   dS = μS dt + σS dW   ×   |ψ⟩ = α|0⟩ + β|1⟩</text>
 <text x="640" y="104" text-anchor="middle" font-family="{ORB}" font-size="12" font-weight="600" letter-spacing="8" fill="#7DF9FF">PLAYER ONE // ZULFIQAR ALI MIR</text>
 <text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="32" font-weight="800" letter-spacing="2.5" fill="#B06CFF" filter="url(#glow)" opacity="0.75" data-pulse="3.2">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="32" font-weight="800" letter-spacing="2.5" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
@@ -142,8 +139,7 @@ def banner():
 <g fill="none" stroke-width="2" stroke-linecap="square">
 <path d="M10 40V10H40" stroke="#22D3EE"/><path d="M{W-40} 10H{W-10}V40" stroke="#F43F9E"/>
 <path d="M10 {H-40}V{H-10}H40" stroke="#22D3EE"/><path d="M{W-40} {H-10}H{W-10}V{H-40}" stroke="#F43F9E"/></g>
-<text x="52" y="26" font-family="{ORB}" font-size="10" font-weight="600" letter-spacing="3" fill="#46C9E0">AI // CORE</text>
-<text x="{W-52}" y="26" text-anchor="end" font-family="{ORB}" font-size="10" font-weight="600" letter-spacing="3" fill="#F06CB0">QUANT // CORE</text>
+<text x="640" y="26" text-anchor="middle" font-family="{ORB}" font-size="10" font-weight="600" letter-spacing="4" fill="#B79CFF">AI × QUANT // CORE</text>
 </svg>'''
     (OUT / "banner.svg").write_text(outline(svg), encoding="utf-8")
 
