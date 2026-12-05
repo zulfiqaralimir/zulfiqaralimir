@@ -110,7 +110,7 @@ def banner():
 <radialGradient id="g1" cx="0.06" cy="0.3" r="0.62"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.42"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
 <radialGradient id="g2" cx="0.96" cy="0.45" r="0.66"><stop offset="0" stop-color="#0EA5E9" stop-opacity="0.42"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/></radialGradient>
 <radialGradient id="g3" cx="0.5" cy="1.05" r="0.55"><stop offset="0" stop-color="#0EA5E9" stop-opacity="0.35"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/></radialGradient>
-<linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8CF0FF"/><stop offset="0.3" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFFAFE"/></linearGradient>
+<linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4D6D"/><stop offset="0.17" stop-color="#FF9F43"/><stop offset="0.34" stop-color="#FFD93D"/><stop offset="0.5" stop-color="#3DDC97"/><stop offset="0.67" stop-color="#22D3EE"/><stop offset="0.84" stop-color="#5B8CFF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient>
 <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.25" stop-color="#38BDF8"/><stop offset="0.5" stop-color="#22D3EE"/><stop offset="0.75" stop-color="#0EA5E9"/><stop offset="1" stop-color="#7DF9FF"/></linearGradient>
 <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.16"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></linearGradient>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8FA3FF" stroke-opacity="0.06" stroke-width="1"/></pattern>
@@ -129,7 +129,7 @@ def banner():
 <g stroke-width="1.3">{candles}</g>
 <g opacity="0.9">{sphere(640, 150, 125, "url(#rb)", 60, n=48, k=3)}</g>
 <text x="640" y="262" text-anchor="middle" font-family="{MONO}" font-size="12.5" letter-spacing="0.5" fill="#6FDDF0">f(x) = σ(Wx + b)   ×   dS = μS dt + σS dW   ×   |ψ> = α|0> + β|1></text>
-<text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="54" letter-spacing="5" fill="#22D3EE" filter="url(#glow)" opacity="0.75" data-pulse="3.2">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
+<text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="54" letter-spacing="5" fill="url(#ttl)" filter="url(#glow)" opacity="0.7" data-pulse="3.2">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="54" letter-spacing="5" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <rect x="590" y="196" width="100" height="2" rx="1" fill="url(#ln)"/>
 <clipPath id="subclip"><rect x="262" y="212" width="0" height="34"><animate attributeName="width" values="0;760;760;760" keyTimes="0;0.35;0.9;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>
@@ -185,13 +185,13 @@ def card(p):
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(p['title'])}">
 <defs>
 <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1630"/><stop offset="1" stop-color="#0A1A3C"/></linearGradient>
-<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{VIOLET}"/></linearGradient>
+<linearGradient id="rbw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4D6D"/><stop offset="0.17" stop-color="#FF9F43"/><stop offset="0.34" stop-color="#FFD93D"/><stop offset="0.5" stop-color="#3DDC97"/><stop offset="0.67" stop-color="#22D3EE"/><stop offset="0.84" stop-color="#5B8CFF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{VIOLET}"/></linearGradient>
 </defs>
 <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="url(#c)" stroke="#1B3350"/>
 <rect x="24" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>
 <g transform="translate(358,18)" fill="none" stroke="url(#b)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[p['icon']]}</g>
 <text x="24" y="34" font-family="{MONO}" font-size="10.5" letter-spacing="2.2" fill="{BLUE}">{escape(p['cat'])}</text>
-<text x="24" y="64" font-family="{SANS}" font-size="21" font-weight="700" fill="#F1F4FF">{escape(p['title'])}</text>
+<text x="24" y="64" font-family="{SANS}" font-size="21" font-weight="700" fill="url(#rbw)">{escape(p['title'])}</text>
 {desc}{tags}
 <text x="24" y="182" font-family="{SANS}" font-size="12.5" font-weight="600" fill="{VIOLET if 'Private' not in p['foot'] else '#6B84A0'}">{escape(p['foot'])}</text>
 </svg>'''
@@ -201,7 +201,7 @@ def card(p):
 # ---------- dark section panels (GitHub cannot set a page background) ----------
 PW = 830
 PANEL_DEFS = f'''<defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1630"/><stop offset="1" stop-color="#0A1A3C"/></linearGradient>
-<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#22D3EE"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs>'''
+<linearGradient id="rbw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4D6D"/><stop offset="0.17" stop-color="#FF9F43"/><stop offset="0.34" stop-color="#FFD93D"/><stop offset="0.5" stop-color="#3DDC97"/><stop offset="0.67" stop-color="#22D3EE"/><stop offset="0.84" stop-color="#5B8CFF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#22D3EE"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs>'''
 
 
 def wrap(text, family, size, width, weight=400):
@@ -228,8 +228,8 @@ def headers():
 <defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.7"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/></linearGradient></defs>
 <rect x="0.5" y="0.5" width="{PW - 1}" height="51" rx="10" fill="#060F24" stroke="#1B3350"/>
 <rect x="0" y="14" width="4" height="24" rx="2" fill="url(#b)"/>
-<text x="22" y="37" font-family="{ORB}" font-size="34" letter-spacing="1" fill="url(#b)">{n:02d}</text>
-<text x="72" y="35" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.2" fill="#F4F6FF">{escape(title)}</text>
+<text x="22" y="37" font-family="{ORB}" font-size="34" letter-spacing="1" fill="url(#rbw)">{n:02d}</text>
+<text x="72" y="35" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.2" fill="url(#rbw)">{escape(title)}</text>
 <rect x="{24 + tw + 18:.0f}" y="25.5" width="{PW - 24 - tw - 18 - 24:.0f}" height="1" fill="url(#f)"/></svg>'''
         (OUT / f"hdr-{key}.svg").write_text(outline(svg), encoding="utf-8")
 
@@ -260,7 +260,7 @@ RESEARCH = [
 def panels():
     # about
     body, y = '<rect x="28" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>', 56
-    body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-0.3" fill="url(#b)">I build AI systems for finance and economics.</text>'
+    body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-0.3" fill="url(#rbw)">I build AI systems for finance and economics.</text>'
     y += 36
     for para in ABOUT:
         for ln in wrap(para, SANS, 15.5, PW - 64):
@@ -297,7 +297,7 @@ def panels():
             y += 20
         num = key and [k for k, *_ in RESEARCH].index(key) + 1
         h = y + 6
-        body += f'<text x="{PW - 24}" y="{h / 2 + 28}" text-anchor="end" font-family="{ORB}" font-size="84" fill="#22D3EE" opacity="0.22">{num:02d}</text>'
+        body += f'<text x="{PW - 24}" y="{h / 2 + 28}" text-anchor="end" font-family="{ORB}" font-size="84" fill="url(#rbw)" opacity="0.35">{num:02d}</text>'
         (OUT / f"{key}.svg").write_text(panel(h, body, title + ". " + status), encoding="utf-8")
 
     # contact / collaboration
