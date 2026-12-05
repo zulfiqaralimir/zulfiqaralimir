@@ -11,7 +11,7 @@ from textpath import outline, measure
 OUT = Path(__file__).resolve().parent.parent / "assets"
 SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
 MONO = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
-BLUE, VIOLET = "#4F8CFF", "#8B5CF6"
+BLUE, VIOLET = "#38BDF8", "#22D3EE"
 ORB = "Bebas Neue,sans-serif"
 
 import math
@@ -91,7 +91,7 @@ def banner():
         hi = min(prev, close) - rnd.uniform(2, 8)
         lo = max(prev, close) + rnd.uniform(2, 8)
         up = close < prev
-        c = "#22D3EE" if up else "#F43F9E"
+        c = "#22D3EE" if up else "#4B6A8A"
         top, h = min(prev, close), max(abs(close - prev), 2)
         candles += (f'<line x1="{x:.1f}" y1="{hi:.1f}" x2="{x:.1f}" y2="{lo:.1f}" stroke="{c}" stroke-opacity="0.7"/>'
                     f'<rect x="{x - 4:.1f}" y="{top:.1f}" width="8" height="{h:.1f}" rx="1" fill="{c}" fill-opacity="0.75"/>')
@@ -104,21 +104,21 @@ def banner():
     ledges = [(0, 1), (1, 2), (2, 3), (3, 0), (3, 4), (0, 4)]
     lnet = "".join(f'<line x1="{lnodes[a][0]}" y1="{lnodes[a][1]}" x2="{lnodes[b][0]}" y2="{lnodes[b][1]}"/>' for a, b in ledges)
     ldots = "".join(f'<circle cx="{x}" cy="{y}" r="3"/>' for x, y in lnodes)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Zulfiqar Ali Mir: AI Engineer and Quantitative Researcher">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="AI Engineer and Quantitative Researcher. Building intelligent systems at the intersection of AI, finance and quantum computing.">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#02040A"/><stop offset="0.5" stop-color="#070B1F"/><stop offset="1" stop-color="#150B38"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#02040A"/><stop offset="0.5" stop-color="#060F24"/><stop offset="1" stop-color="#071A3A"/></linearGradient>
 <radialGradient id="g1" cx="0.06" cy="0.3" r="0.62"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.42"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
-<radialGradient id="g2" cx="0.96" cy="0.45" r="0.66"><stop offset="0" stop-color="#F43F9E" stop-opacity="0.42"/><stop offset="1" stop-color="#F43F9E" stop-opacity="0"/></radialGradient>
-<radialGradient id="g3" cx="0.5" cy="1.05" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.35"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
-<linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8CF0FF"/><stop offset="0.3" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFB3DC"/></linearGradient>
-<linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.25" stop-color="#4F8CFF"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="0.75" stop-color="#F43F9E"/><stop offset="1" stop-color="#FBBF24"/></linearGradient>
+<radialGradient id="g2" cx="0.96" cy="0.45" r="0.66"><stop offset="0" stop-color="#0EA5E9" stop-opacity="0.42"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/></radialGradient>
+<radialGradient id="g3" cx="0.5" cy="1.05" r="0.55"><stop offset="0" stop-color="#0EA5E9" stop-opacity="0.35"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/></radialGradient>
+<linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8CF0FF"/><stop offset="0.3" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFFAFE"/></linearGradient>
+<linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.25" stop-color="#38BDF8"/><stop offset="0.5" stop-color="#22D3EE"/><stop offset="0.75" stop-color="#0EA5E9"/><stop offset="1" stop-color="#7DF9FF"/></linearGradient>
 <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.16"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></linearGradient>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8FA3FF" stroke-opacity="0.06" stroke-width="1"/></pattern>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.7" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity="0.28"/></pattern>
 <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF9FF" stop-opacity="0"/><stop offset="0.5" stop-color="#7DF9FF" stop-opacity="0.10"/><stop offset="1" stop-color="#7DF9FF" stop-opacity="0"/></linearGradient>
 <filter id="glow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
-<linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="515" y1="0" x2="765" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F43F9E"/></linearGradient>
+<linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="515" y1="0" x2="765" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#22D3EE"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient>
 <mask id="m"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
 </defs>
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
@@ -128,9 +128,8 @@ def banner():
 <polyline points="{line}" fill="none" stroke="url(#ln)" stroke-width="1.6" stroke-linejoin="round"/>
 <g stroke-width="1.3">{candles}</g>
 <g opacity="0.9">{sphere(640, 150, 125, "url(#rb)", 60, n=48, k=3)}</g>
-<text x="640" y="262" text-anchor="middle" font-family="{MONO}" font-size="12.5" letter-spacing="0.5" fill="#9C8CF0">f(x) = σ(Wx + b)   ×   dS = μS dt + σS dW   ×   |ψ> = α|0> + β|1></text>
-<text x="640" y="104" text-anchor="middle" font-family="{ORB}" font-size="17" letter-spacing="9" fill="#7DF9FF">ZULFIQAR ALI MIR</text>
-<text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="54" letter-spacing="5" fill="#B06CFF" filter="url(#glow)" opacity="0.75" data-pulse="3.2">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
+<text x="640" y="262" text-anchor="middle" font-family="{MONO}" font-size="12.5" letter-spacing="0.5" fill="#6FDDF0">f(x) = σ(Wx + b)   ×   dS = μS dt + σS dW   ×   |ψ> = α|0> + β|1></text>
+<text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="54" letter-spacing="5" fill="#22D3EE" filter="url(#glow)" opacity="0.75" data-pulse="3.2">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="54" letter-spacing="5" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <rect x="590" y="196" width="100" height="2" rx="1" fill="url(#ln)"/>
 <clipPath id="subclip"><rect x="262" y="212" width="0" height="34"><animate attributeName="width" values="0;760;760;760" keyTimes="0;0.35;0.9;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>
@@ -139,9 +138,9 @@ def banner():
 <rect width="{W}" height="{H}" fill="url(#scan)"/>
 <rect y="-60" width="{W}" height="60" fill="url(#sweep)"><animate attributeName="y" values="-60;{H}" dur="5s" repeatCount="indefinite"/></rect>
 <g fill="none" stroke-width="2" stroke-linecap="square">
-<path d="M10 40V10H40" stroke="#22D3EE"/><path d="M{W-40} 10H{W-10}V40" stroke="#F43F9E"/>
-<path d="M10 {H-40}V{H-10}H40" stroke="#22D3EE"/><path d="M{W-40} {H-10}H{W-10}V{H-40}" stroke="#F43F9E"/></g>
-<text x="640" y="26" text-anchor="middle" font-family="{ORB}" font-size="10" font-weight="600" letter-spacing="4" fill="#B79CFF">AI × QUANT</text>
+<path d="M10 40V10H40" stroke="#22D3EE"/><path d="M{W-40} 10H{W-10}V40" stroke="#0EA5E9"/>
+<path d="M10 {H-40}V{H-10}H40" stroke="#22D3EE"/><path d="M{W-40} {H-10}H{W-10}V{H-40}" stroke="#0EA5E9"/></g>
+<text x="640" y="26" text-anchor="middle" font-family="{ORB}" font-size="10" font-weight="600" letter-spacing="4" fill="#7DF9FF">AI × QUANT</text>
 </svg>'''
     (OUT / "banner.svg").write_text(outline(svg), encoding="utf-8")
 
@@ -178,31 +177,31 @@ def card(p):
     x, tags = 24, ""
     for t in p["tags"]:
         w = int(len(t) * 6.9 + 20)
-        tags += (f'<rect x="{x}" y="132" width="{w}" height="22" rx="11" fill="#141B33" stroke="#2A3566" stroke-width="1"/>'
+        tags += (f'<rect x="{x}" y="132" width="{w}" height="22" rx="11" fill="#141B33" stroke="#1F3A5C" stroke-width="1"/>'
                  f'<text x="{x + w / 2}" y="147" text-anchor="middle" font-family="{MONO}" font-size="11" fill="#AFC0FF">{escape(t)}</text>')
         x += w + 6
     desc = "".join(f'<text x="24" y="{92 + i * 20}" font-family="{SANS}" font-size="13.5" fill="#9AA6C4">{escape(l)}</text>'
                    for i, l in enumerate(p["desc"]))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(p['title'])}">
 <defs>
-<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D1530"/><stop offset="1" stop-color="#170F3C"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1630"/><stop offset="1" stop-color="#0A1A3C"/></linearGradient>
 <linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{VIOLET}"/></linearGradient>
 </defs>
-<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="url(#c)" stroke="#232C55"/>
+<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="url(#c)" stroke="#1B3350"/>
 <rect x="24" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>
 <g transform="translate(358,18)" fill="none" stroke="url(#b)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[p['icon']]}</g>
 <text x="24" y="34" font-family="{MONO}" font-size="10.5" letter-spacing="2.2" fill="{BLUE}">{escape(p['cat'])}</text>
 <text x="24" y="64" font-family="{SANS}" font-size="21" font-weight="700" fill="#F1F4FF">{escape(p['title'])}</text>
 {desc}{tags}
-<text x="24" y="182" font-family="{SANS}" font-size="12.5" font-weight="600" fill="{VIOLET if 'Private' not in p['foot'] else '#6B7596'}">{escape(p['foot'])}</text>
+<text x="24" y="182" font-family="{SANS}" font-size="12.5" font-weight="600" fill="{VIOLET if 'Private' not in p['foot'] else '#6B84A0'}">{escape(p['foot'])}</text>
 </svg>'''
     (OUT / f"{p['file']}.svg").write_text(outline(svg), encoding="utf-8")
 
 
 # ---------- dark section panels (GitHub cannot set a page background) ----------
 PW = 830
-PANEL_DEFS = f'''<defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D1530"/><stop offset="1" stop-color="#170F3C"/></linearGradient>
-<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F43F9E"/></linearGradient></defs>'''
+PANEL_DEFS = f'''<defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1630"/><stop offset="1" stop-color="#0A1A3C"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#22D3EE"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs>'''
 
 
 def wrap(text, family, size, width, weight=400):
@@ -218,16 +217,16 @@ def wrap(text, family, size, width, weight=400):
 
 def panel(h, body, label):
     return outline(f'''<svg xmlns="http://www.w3.org/2000/svg" width="{PW}" height="{h}" viewBox="0 0 {PW} {h}" role="img" aria-label="{escape(label)}">{PANEL_DEFS}
-<rect x="0.5" y="0.5" width="{PW - 1}" height="{h - 1}" rx="12" fill="url(#c)" stroke="#232C55"/>{body}</svg>''')
+<rect x="0.5" y="0.5" width="{PW - 1}" height="{h - 1}" rx="12" fill="url(#c)" stroke="#1B3350"/>{body}</svg>''')
 
 
 def headers():
-    for n, (key, title) in enumerate([("about", "About"), ("tech", "Technology"), ("projects", "Featured Projects"),
-                       ("research", "Research & Publications"), ("activity", "GitHub Activity"), ("connect", "Connect")], 1):
+    for n, (key, title) in enumerate([("about", "About"), ("projects", "Featured Projects"), ("research", "Research & Publications"),
+                                      ("tech", "Technology Stack"), ("activity", "GitHub Activity"), ("connect", "Contact")], 1):
         tw = measure(title, SANS, 24, 700, -0.2) + 72
         svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{PW}" height="52" viewBox="0 0 {PW} 52" role="img" aria-label="{escape(title)}">{PANEL_DEFS}
-<defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.7"/><stop offset="1" stop-color="#F43F9E" stop-opacity="0"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="{PW - 1}" height="51" rx="10" fill="#070B1F" stroke="#232C55"/>
+<defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.7"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="{PW - 1}" height="51" rx="10" fill="#060F24" stroke="#1B3350"/>
 <rect x="0" y="14" width="4" height="24" rx="2" fill="url(#b)"/>
 <text x="22" y="37" font-family="{ORB}" font-size="34" letter-spacing="1" fill="url(#b)">{n:02d}</text>
 <text x="72" y="35" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.2" fill="#F4F6FF">{escape(title)}</text>
@@ -236,14 +235,14 @@ def headers():
 
 
 ABOUT = [
-    "My work spans machine learning and reinforcement learning for markets, large-language-model agents, computable general equilibrium modelling, and the web applications that put these tools in front of users. I work at Black Iron Quantum AI, where research prototypes become working software.",
+    "My work spans machine learning and reinforcement learning for markets, large-language-model agents, computable general equilibrium modelling, and the web applications that put these tools in front of users.",
     "Right now I am interested in three questions: how far reinforcement-learning agents can beat simple benchmarks once costs and survivorship bias are handled honestly, how agentic LLM systems can monitor financial filings, and how economy-wide models help explain shocks to import-dependent economies such as Pakistan's. I am also learning quantum computing with Qiskit.",
 ]
 TECH = [
     ("PROGRAMMING", "#22D3EE", ["Python", "C++", "C", "JavaScript", "TypeScript", "Rust", "Solidity", "SQL"]),
-    ("AI / MACHINE LEARNING", "#8B5CF6", ["PyTorch", "JAX", "Hugging Face", "Scikit-learn"]),
-    ("QUANTITATIVE FINANCE", "#F43F9E", ["Pandas", "NumPy", "Matplotlib", "TradingView", "Financial Modeling"]),
-    ("QUANTUM COMPUTING", "#8B5CF6", ["Qiskit"]),
+    ("AI / MACHINE LEARNING", "#22D3EE", ["PyTorch", "JAX", "Hugging Face", "Scikit-learn"]),
+    ("QUANTITATIVE FINANCE", "#0EA5E9", ["Pandas", "NumPy", "Matplotlib", "TradingView", "Financial Modeling"]),
+    ("QUANTUM COMPUTING", "#22D3EE", ["Qiskit"]),
     ("DEVELOPMENT", "#22D3EE", ["React", "Node.js", "Next.js", "AWS", "Vercel", "Git", "GitHub"]),
 ]
 RESEARCH = [
@@ -276,7 +275,7 @@ def panels():
         x = 236
         for it in items:
             w = measure(it, MONO, 12.5) + 22
-            body += (f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="26" rx="13" fill="#141B3A" stroke="{col}" stroke-opacity="0.55"/>'
+            body += (f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="26" rx="13" fill="#0D1F3A" stroke="{col}" stroke-opacity="0.55"/>'
                      f'<text x="{x + w / 2:.1f}" y="{y + 17.5}" text-anchor="middle" font-family="{MONO}" font-size="12.5" fill="#DCE4FF">{escape(it)}</text>')
             x += w + 6
         y += 46
@@ -298,8 +297,18 @@ def panels():
             y += 20
         num = key and [k for k, *_ in RESEARCH].index(key) + 1
         h = y + 6
-        body += f'<text x="{PW - 24}" y="{h / 2 + 28}" text-anchor="end" font-family="{ORB}" font-size="84" fill="#7C6CF0" opacity="0.22">{num:02d}</text>'
+        body += f'<text x="{PW - 24}" y="{h / 2 + 28}" text-anchor="end" font-family="{ORB}" font-size="84" fill="#22D3EE" opacity="0.22">{num:02d}</text>'
         (OUT / f"{key}.svg").write_text(panel(h, body, title + ". " + status), encoding="utf-8")
+
+    # contact / collaboration
+    lines = wrap("For research collaboration or project enquiries, message me on LinkedIn.", SANS, 17, PW - 64)
+    body = '<rect x="28" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>'
+    y = 52
+    for ln in lines:
+        body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="17" fill="#DCE4FF">{escape(ln)}</text>'
+        y += 28
+    body += f'<text x="32" y="{y + 14}" font-family="{ORB}" font-size="22" letter-spacing="3" fill="url(#b)">OPEN LINKEDIN →</text>'
+    (OUT / "panel-contact.svg").write_text(panel(y + 40, body, "Contact: for research collaboration or project enquiries, message me on LinkedIn."), encoding="utf-8")
 
 
 if __name__ == "__main__":
