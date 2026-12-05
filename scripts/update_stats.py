@@ -9,6 +9,8 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from textpath import outline
 
 USER = "zulfiqaralimir"
 OUT = Path(__file__).resolve().parent.parent / "assets"
@@ -62,7 +64,7 @@ def main():
         body += (f'<text x="24" y="{y}" font-family="{SANS}" font-size="13.5" fill="#9AA6C4">{escape(label)}</text>'
                  f'<text x="376" y="{y}" text-anchor="end" font-family="{SANS}" font-size="20" font-weight="700" fill="#F1F4FF">{val:,}</text>')
     body += f'<text x="24" y="192" font-family="{MONO}" font-size="10" fill="#5B6585">own public repos, forks excluded · {date.today():%d %b %Y}</text>'
-    (OUT / "stats.svg").write_text(frame(400, 210, "GITHUB ACTIVITY", body), encoding="utf-8")
+    (OUT / "stats.svg").write_text(outline(frame(400, 210, "GITHUB ACTIVITY", body)), encoding="utf-8")
 
     langs = Counter()
     for r in rs:
@@ -82,7 +84,7 @@ def main():
                  f'<rect x="130" y="{y + 2}" width="{max(190 * v / top[0][1], 6):.0f}" height="8" rx="4" fill="url(#b)"/>'
                  f'<text x="376" y="{y + 11}" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="#9AA6C4">{pct:.0f}%</text>')
     body += f'<text x="24" y="{62 + len(top) * 24 + 14}" font-family="{MONO}" font-size="10" fill="#5B6585">share of each public repo, averaged, markup excluded</text>'
-    (OUT / "languages.svg").write_text(frame(400, 210, "MOST USED LANGUAGES", body), encoding="utf-8")
+    (OUT / "languages.svg").write_text(outline(frame(400, 210, "MOST USED LANGUAGES", body)), encoding="utf-8")
     print("stats:", metrics, "langs:", top)
 
 

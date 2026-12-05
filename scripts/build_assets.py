@@ -5,6 +5,8 @@ Edit PROJECTS below to change a card; text is plain SVG, no external fonts.
 """
 from pathlib import Path
 from xml.sax.saxutils import escape
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from textpath import outline
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
@@ -51,7 +53,7 @@ def banner():
 <rect x="590" y="196" width="100" height="2" rx="1" fill="url(#ln)"/>
 <text x="640" y="236" text-anchor="middle" font-family="{SANS}" font-size="18" fill="#9AA6C4">Building Intelligent Systems at the Intersection of AI, Finance &amp; Quantum Computing.</text>
 </svg>'''
-    (OUT / "banner.svg").write_text(svg, encoding="utf-8")
+    (OUT / "banner.svg").write_text(outline(svg), encoding="utf-8")
 
 
 def divider():
@@ -60,7 +62,7 @@ def divider():
 <rect x="0" y="11.5" width="1280" height="1" fill="url(#d)"/>
 <rect x="636" y="8" width="8" height="8" transform="rotate(45 640 12)" fill="#0B0F1A" stroke="{VIOLET}" stroke-width="1.2"/>
 </svg>'''
-    (OUT / "divider.svg").write_text(svg, encoding="utf-8")
+    (OUT / "divider.svg").write_text(outline(svg), encoding="utf-8")
 
 
 PROJECTS = [
@@ -101,7 +103,7 @@ def card(p):
 {desc}{tags}
 <text x="24" y="182" font-family="{SANS}" font-size="12.5" font-weight="600" fill="{VIOLET if 'Private' not in p['foot'] else '#6B7596'}">{escape(p['foot'])}</text>
 </svg>'''
-    (OUT / f"{p['file']}.svg").write_text(svg, encoding="utf-8")
+    (OUT / f"{p['file']}.svg").write_text(outline(svg), encoding="utf-8")
 
 
 if __name__ == "__main__":
