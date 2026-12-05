@@ -1,6 +1,6 @@
-# Typography (approved)
-- Banner (gaming HUD style): Orbitron 600/800, with a pulsing neon glow on the title
-- Display (banner title, card titles, big numbers): Space Grotesk 700
-- Body (descriptions, labels, subtitle): Inter 400/600
-- Mono (eyebrows, tags, footnotes): JetBrains Mono 400
+# Typography (matches black-iron-quantum-ai.vercel.app)
+- Headlines, section titles, card titles: Playfair Display 700
+- Big caps, numerals, banner title, eyebrows: Bebas Neue
+- Body text: Manrope 400
+- Labels, tags, formulas: IBM Plex Mono (Greek and symbols fall back to Manrope/Playfair)
 - All SVG text is outlined at build time by `scripts/textpath.py`, so it looks the same on every device. Fonts are SIL OFL, bundled in `scripts/fonts/`.

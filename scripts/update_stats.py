@@ -15,6 +15,7 @@ from textpath import outline
 USER = "zulfiqaralimir"
 OUT = Path(__file__).resolve().parent.parent / "assets"
 TOKEN = os.environ.get("GITHUB_TOKEN") or sys.exit("GITHUB_TOKEN not set")
+ORB = "Bebas Neue,sans-serif"
 SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
 MONO = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 BLUE, VIOLET = "#4F8CFF", "#8B5CF6"
@@ -62,7 +63,7 @@ def main():
     for i, (label, val) in enumerate(metrics):
         y = 78 + i * 38
         body += (f'<text x="24" y="{y}" font-family="{SANS}" font-size="13.5" fill="#9AA6C4">{escape(label)}</text>'
-                 f'<text x="376" y="{y}" text-anchor="end" font-family="{SANS}" font-size="20" font-weight="700" fill="#F1F4FF">{val:,}</text>')
+                 f'<text x="376" y="{y}" text-anchor="end" font-family="Bebas Neue,sans-serif" font-size="30" letter-spacing="1" fill="#F1F4FF">{val:,}</text>')
     body += f'<text x="24" y="192" font-family="{MONO}" font-size="10" fill="#5B6585">own public repos, forks excluded · {date.today():%d %b %Y}</text>'
     (OUT / "stats.svg").write_text(outline(frame(400, 210, "GITHUB ACTIVITY", body)), encoding="utf-8")
 

@@ -12,7 +12,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
 MONO = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 BLUE, VIOLET = "#4F8CFF", "#8B5CF6"
-ORB = "Orbitron,sans-serif"
+ORB = "Bebas Neue,sans-serif"
 
 import math
 
@@ -128,10 +128,10 @@ def banner():
 <polyline points="{line}" fill="none" stroke="url(#ln)" stroke-width="1.6" stroke-linejoin="round"/>
 <g stroke-width="1.3">{candles}</g>
 <g opacity="0.9">{sphere(640, 150, 125, "url(#rb)", 60, n=48, k=3)}</g>
-<text x="640" y="262" text-anchor="middle" font-family="{MONO}" font-size="12.5" letter-spacing="0.5" fill="#9C8CF0">f(x) = σ(Wx + b)   ×   dS = μS dt + σS dW   ×   |ψ⟩ = α|0⟩ + β|1⟩</text>
-<text x="640" y="104" text-anchor="middle" font-family="{ORB}" font-size="12" font-weight="600" letter-spacing="8" fill="#7DF9FF">PLAYER ONE // ZULFIQAR ALI MIR</text>
-<text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="32" font-weight="800" letter-spacing="2.5" fill="#B06CFF" filter="url(#glow)" opacity="0.75" data-pulse="3.2">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
-<text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="32" font-weight="800" letter-spacing="2.5" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
+<text x="640" y="262" text-anchor="middle" font-family="{MONO}" font-size="12.5" letter-spacing="0.5" fill="#9C8CF0">f(x) = σ(Wx + b)   ×   dS = μS dt + σS dW   ×   |ψ> = α|0> + β|1></text>
+<text x="640" y="104" text-anchor="middle" font-family="{ORB}" font-size="17" letter-spacing="9" fill="#7DF9FF">ZULFIQAR ALI MIR</text>
+<text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="54" letter-spacing="5" fill="#B06CFF" filter="url(#glow)" opacity="0.75" data-pulse="3.2">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
+<text x="640" y="170" text-anchor="middle" font-family="{ORB}" font-size="54" letter-spacing="5" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <rect x="590" y="196" width="100" height="2" rx="1" fill="url(#ln)"/>
 <clipPath id="subclip"><rect x="262" y="212" width="0" height="34"><animate attributeName="width" values="0;760;760;760" keyTimes="0;0.35;0.9;1" dur="8s" repeatCount="indefinite"/></rect></clipPath>
 <g clip-path="url(#subclip)"><text x="640" y="236" text-anchor="middle" font-family="{SANS}" font-size="18" fill="#9AA6C4">Building Intelligent Systems at the Intersection of AI, Finance &amp; Quantum Computing.</text></g>
@@ -141,7 +141,7 @@ def banner():
 <g fill="none" stroke-width="2" stroke-linecap="square">
 <path d="M10 40V10H40" stroke="#22D3EE"/><path d="M{W-40} 10H{W-10}V40" stroke="#F43F9E"/>
 <path d="M10 {H-40}V{H-10}H40" stroke="#22D3EE"/><path d="M{W-40} {H-10}H{W-10}V{H-40}" stroke="#F43F9E"/></g>
-<text x="640" y="26" text-anchor="middle" font-family="{ORB}" font-size="10" font-weight="600" letter-spacing="4" fill="#B79CFF">AI × QUANT // CORE</text>
+<text x="640" y="26" text-anchor="middle" font-family="{ORB}" font-size="10" font-weight="600" letter-spacing="4" fill="#B79CFF">AI × QUANT</text>
 </svg>'''
     (OUT / "banner.svg").write_text(outline(svg), encoding="utf-8")
 
@@ -224,13 +224,13 @@ def panel(h, body, label):
 def headers():
     for n, (key, title) in enumerate([("about", "About"), ("tech", "Technology"), ("projects", "Featured Projects"),
                        ("research", "Research & Publications"), ("activity", "GitHub Activity"), ("connect", "Connect")], 1):
-        tw = measure(title, SANS, 24, 700, -0.4) + 58
+        tw = measure(title, SANS, 24, 700, -0.2) + 72
         svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{PW}" height="52" viewBox="0 0 {PW} 52" role="img" aria-label="{escape(title)}">{PANEL_DEFS}
 <defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.7"/><stop offset="1" stop-color="#F43F9E" stop-opacity="0"/></linearGradient></defs>
 <rect x="0.5" y="0.5" width="{PW - 1}" height="51" rx="10" fill="#070B1F" stroke="#232C55"/>
 <rect x="0" y="14" width="4" height="24" rx="2" fill="url(#b)"/>
-<text x="24" y="31" font-family="{MONO}" font-size="12" letter-spacing="1.5" fill="#22D3EE">{n:02d}</text>
-<text x="58" y="35" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#F4F6FF">{escape(title)}</text>
+<text x="22" y="37" font-family="{ORB}" font-size="34" letter-spacing="1" fill="url(#b)">{n:02d}</text>
+<text x="72" y="35" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.2" fill="#F4F6FF">{escape(title)}</text>
 <rect x="{24 + tw + 18:.0f}" y="25.5" width="{PW - 24 - tw - 18 - 24:.0f}" height="1" fill="url(#f)"/></svg>'''
         (OUT / f"hdr-{key}.svg").write_text(outline(svg), encoding="utf-8")
 
@@ -261,7 +261,7 @@ RESEARCH = [
 def panels():
     # about
     body, y = '<rect x="28" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>', 56
-    body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="30" font-weight="700" letter-spacing="-0.6" fill="url(#b)">I build AI systems for finance and economics.</text>'
+    body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-0.3" fill="url(#b)">I build AI systems for finance and economics.</text>'
     y += 36
     for para in ABOUT:
         for ln in wrap(para, SANS, 15.5, PW - 64):
@@ -283,20 +283,23 @@ def panels():
     (OUT / "panel-tech.svg").write_text(panel(y + 4, body, "Technology: " + "; ".join(c.title() for c, _, _ in TECH)), encoding="utf-8")
     # research rows
     for key, title, area, status in RESEARCH:
-        tl = wrap(title, SANS, 18, PW - 64, 700)
-        sl = wrap(status, SANS, 13, PW - 64)
+        tl = wrap(title, SANS, 18, PW - 170, 700)
+        sl = wrap(status, SANS, 13, PW - 170)
         body = '<rect x="0" y="14" width="4" height="%d" rx="2" fill="url(#b)"/>' % 40
         y = 34
         body += f'<text x="32" y="{y}" font-family="{MONO}" font-size="10.5" letter-spacing="2" fill="#22D3EE">{escape(area)}</text>'
         y += 26
         for ln in tl:
-            body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#F1F4FF">{escape(ln)}</text>'
+            body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="18" font-weight="700" fill="#F1F4FF">{escape(ln)}</text>'
             y += 25
         y += 1
         for ln in sl:
             body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="13" fill="#9AA6C4">{escape(ln)}</text>'
             y += 20
-        (OUT / f"{key}.svg").write_text(panel(y + 6, body, title + ". " + status), encoding="utf-8")
+        num = key and [k for k, *_ in RESEARCH].index(key) + 1
+        h = y + 6
+        body += f'<text x="{PW - 24}" y="{h / 2 + 28}" text-anchor="end" font-family="{ORB}" font-size="84" fill="#7C6CF0" opacity="0.22">{num:02d}</text>'
+        (OUT / f"{key}.svg").write_text(panel(h, body, title + ". " + status), encoding="utf-8")
 
 
 if __name__ == "__main__":
