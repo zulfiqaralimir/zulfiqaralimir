@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Zulfiqar Ali Mir: AI Engineer and Quantitative Researcher">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04060C"/><stop offset="0.55" stop-color="#090D1C"/><stop offset="1" stop-color="#0E0A24"/></linearGradient>
+<radialGradient id="g1" cx="0.12" cy="0.2" r="0.55"><stop offset="0" stop-color="#4F8CFF" stop-opacity="0.28"/><stop offset="1" stop-color="#4F8CFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="0.9" cy="0.85" r="0.6"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.30"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+<linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#C9D8FF"/><stop offset="1" stop-color="#C4B0FF"/></linearGradient>
+<linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4F8CFF" stop-opacity="0"/><stop offset="0.5" stop-color="#4F8CFF" stop-opacity="0.9"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0.9"/></linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.16"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8FA3FF" stroke-opacity="0.06" stroke-width="1"/></pattern>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.7" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="m"><rect width="1280" height="320" fill="url(#fade)"/></mask>
+</defs>
+<rect width="1280" height="320" fill="url(#bg)"/>
+<rect width="1280" height="320" fill="url(#g1)"/><rect width="1280" height="320" fill="url(#g2)"/>
+<rect width="1280" height="320" fill="url(#grid)" mask="url(#m)"/>
+<polygon points="0,320 0,305 90,301 170,304 260,294 340,298 430,288 520,293 610,282 700,288 790,277 880,283 970,271 1060,278 1150,265 1280,270 1280,320" fill="url(#ar)"/>
+<polyline points="0,305 90,301 170,304 260,294 340,298 430,288 520,293 610,282 700,288 790,277 880,283 970,271 1060,278 1150,265 1280,270" fill="none" stroke="url(#ln)" stroke-width="1.6" stroke-linejoin="round"/>
+<g stroke="#4F8CFF" stroke-opacity="0.35" stroke-width="1"><line x1="1010" y1="40" x2="1090" y2="70"/><line x1="1090" y1="70" x2="1170" y2="38"/><line x1="1090" y1="70" x2="1150" y2="102"/><line x1="1170" y1="38" x2="1235" y2="90"/><line x1="1150" y1="102" x2="1060" y2="98"/><line x1="1060" y1="98" x2="1010" y2="40"/><line x1="1090" y1="70" x2="1060" y2="98"/><line x1="1235" y1="90" x2="1150" y2="102"/></g><g fill="#4F8CFF" fill-opacity="0.8"><circle cx="1010" cy="40" r="3.5"/><circle cx="1090" cy="70" r="3.5"/><circle cx="1170" cy="38" r="3.5"/><circle cx="1235" cy="90" r="3.5"/><circle cx="1150" cy="102" r="3.5"/><circle cx="1060" cy="98" r="3.5"/></g>
+<g stroke="#8B5CF6" stroke-opacity="0.3" stroke-width="1"><line x1="60" y1="70" x2="130" y2="40"/><line x1="130" y1="40" x2="190" y2="96"/><line x1="190" y1="96" x2="110" y2="120"/><line x1="110" y1="120" x2="60" y2="70"/><line x1="110" y1="120" x2="40" y2="140"/><line x1="60" y1="70" x2="40" y2="140"/></g><g fill="#8B5CF6" fill-opacity="0.8"><circle cx="60" cy="70" r="3"/><circle cx="130" cy="40" r="3"/><circle cx="190" cy="96" r="3"/><circle cx="110" cy="120" r="3"/><circle cx="40" cy="140" r="3"/></g>
+<text x="640" y="112" text-anchor="middle" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="14" letter-spacing="7" fill="#4F8CFF">ZULFIQAR ALI MIR</text>
+<text x="640" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="43" font-weight="700" letter-spacing="3" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
+<rect x="590" y="196" width="100" height="2" rx="1" fill="url(#ln)"/>
+<text x="640" y="236" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#9AA6C4">Building Intelligent Systems at the Intersection of AI, Finance &amp; Quantum Computing.</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="196" viewBox="0 0 410 196" role="img" aria-label="Flux Gold Analyser">
+<defs>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#0F0C26"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4F8CFF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="409" height="195" rx="12" fill="url(#c)" stroke="#232C55"/>
+<rect x="24" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>
+<text x="24" y="34" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" letter-spacing="2.2" fill="#4F8CFF">FINANCIAL ANALYTICS</text>
+<text x="24" y="64" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#F1F4FF">Flux Gold Analyser</text>
+<text x="24" y="92" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#9AA6C4">Gold price tracking and financial analytics</text><text x="24" y="112" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#9AA6C4">application with live data, charts and news.</text><rect x="24" y="132" width="89" height="22" rx="11" fill="#141B33" stroke="#2A3566" stroke-width="1"/><text x="68.5" y="147" text-anchor="middle" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" fill="#AFC0FF">JavaScript</text><rect x="121" y="132" width="75" height="22" rx="11" fill="#141B33" stroke="#2A3566" stroke-width="1"/><text x="158.5" y="147" text-anchor="middle" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" fill="#AFC0FF">Chart.js</text><rect x="204" y="132" width="61" height="22" rx="11" fill="#141B33" stroke="#2A3566" stroke-width="1"/><text x="234.5" y="147" text-anchor="middle" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" fill="#AFC0FF">Vercel</text>
+<text x="24" y="182" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#8B5CF6">View repository  →</text>
+</svg>
