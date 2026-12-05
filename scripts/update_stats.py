@@ -47,7 +47,7 @@ def contributions():
 
 def frame(w, h, title, body):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)}">
-<defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#0F0C26"/></linearGradient>
+<defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D1530"/><stop offset="1" stop-color="#170F3C"/></linearGradient>
 <linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{VIOLET}"/></linearGradient></defs>
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="url(#c)" stroke="#232C55"/>
 <text x="24" y="34" font-family="{MONO}" font-size="10.5" letter-spacing="2.2" fill="{BLUE}">{escape(title)}</text>{body}</svg>'''

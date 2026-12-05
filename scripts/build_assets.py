@@ -31,9 +31,9 @@ def banner():
     ldots = "".join(f'<circle cx="{x}" cy="{y}" r="3"/>' for x, y in lnodes)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Zulfiqar Ali Mir: AI Engineer and Quantitative Researcher">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04060C"/><stop offset="0.55" stop-color="#090D1C"/><stop offset="1" stop-color="#0E0A24"/></linearGradient>
-<radialGradient id="g1" cx="0.12" cy="0.2" r="0.55"><stop offset="0" stop-color="{BLUE}" stop-opacity="0.28"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
-<radialGradient id="g2" cx="0.9" cy="0.85" r="0.6"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.30"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#02040A"/><stop offset="0.5" stop-color="#070B1F"/><stop offset="1" stop-color="#150B38"/></linearGradient>
+<radialGradient id="g1" cx="0.1" cy="0.15" r="0.7"><stop offset="0" stop-color="{BLUE}" stop-opacity="0.5"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="0.92" cy="0.9" r="0.75"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.55"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient>
 <linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#C9D8FF"/><stop offset="1" stop-color="#C4B0FF"/></linearGradient>
 <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset="0.5" stop-color="{BLUE}" stop-opacity="0.9"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0.9"/></linearGradient>
 <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.16"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></linearGradient>
@@ -93,7 +93,7 @@ def card(p):
                    for i, l in enumerate(p["desc"]))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(p['title'])}">
 <defs>
-<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#0F0C26"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D1530"/><stop offset="1" stop-color="#170F3C"/></linearGradient>
 <linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{VIOLET}"/></linearGradient>
 </defs>
 <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="url(#c)" stroke="#232C55"/>
