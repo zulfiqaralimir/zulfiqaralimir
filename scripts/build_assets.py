@@ -13,6 +13,61 @@ SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
 MONO = "'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 BLUE, VIOLET = "#4F8CFF", "#8B5CF6"
 
+import math
+
+
+def sphere(cx, cy, R, color, dur, n=34, k=3, frames=60, tilt=0.35, phase=0.0):
+    """Rotating wireframe network on a sphere: true 3D maths, projected per frame, played with SMIL.
+
+    GitHub renders SMIL in SVGs shown through <img>, so it animates without JavaScript.
+    """
+    ga = math.pi * (3 - math.sqrt(5))
+    pts = []
+    for i in range(n):
+        y = 1 - 2 * (i + 0.5) / n
+        r = math.sqrt(1 - y * y)
+        pts.append((math.cos(ga * i) * r, y, math.sin(ga * i) * r))
+    edges = set()
+    for i, a in enumerate(pts):
+        near = sorted(range(n), key=lambda j: sum((a[t] - pts[j][t]) ** 2 for t in range(3)))[1:k + 1]
+        edges.update(tuple(sorted((i, j))) for j in near)
+    ct, st = math.cos(tilt), math.sin(tilt)
+
+    def frame(f):
+        th = phase + 2 * math.pi * f / frames
+        c, s_ = math.cos(th), math.sin(th)
+        out = []
+        for x, y, z in pts:
+            x, z = x * c + z * s_, -x * s_ + z * c          # spin about Y
+            y, z = y * ct - z * st, y * st + z * ct          # tilt about X
+            q = 1 / (1 - 0.22 * z)                           # mild perspective
+            out.append((cx + R * x * q, cy + R * y * q, z))
+        return out
+
+    fr = [frame(f) for f in range(frames + 1)]
+
+    def vals(fn):
+        return ";".join(f"{fn(f):.1f}" for f in fr)
+
+    def anim(attr, v):
+        return f'<animate attributeName="{attr}" values="{v}" dur="{dur}s" repeatCount="indefinite"/>'
+
+    g = f'<g stroke="{color}" stroke-width="1" fill="none">'
+    for i, j in sorted(edges):
+        d = lambda attr, idx, pos: ";".join(f"{f[idx][pos]:.1f}" for f in fr)
+        op = ";".join(f"{0.07 + 0.38 * ((f[i][2] + f[j][2]) / 2 + 1) / 2:.2f}" for f in fr)
+        g += (f'<line x1="{fr[0][i][0]:.1f}" y1="{fr[0][i][1]:.1f}" x2="{fr[0][j][0]:.1f}" y2="{fr[0][j][1]:.1f}" stroke-opacity="0.3">'
+              + anim("x1", d("x1", i, 0)) + anim("y1", d("y1", i, 1)) + anim("x2", d("x2", j, 0)) + anim("y2", d("y2", j, 1))
+              + anim("stroke-opacity", op) + '</line>')
+    g += f'</g><g fill="{color}">'
+    for i in range(n):
+        rr = ";".join(f"{1.6 + 1.9 * (f[i][2] + 1) / 2:.2f}" for f in fr)
+        op = ";".join(f"{0.25 + 0.75 * (f[i][2] + 1) / 2:.2f}" for f in fr)
+        g += (f'<circle cx="{fr[0][i][0]:.1f}" cy="{fr[0][i][1]:.1f}" r="3">'
+              + anim("cx", vals(lambda f: f[i][0])) + anim("cy", vals(lambda f: f[i][1]))
+              + anim("r", rr) + anim("fill-opacity", op) + '</circle>')
+    return g + '</g>'
+
 
 def banner():
     W, H = 1280, 320
@@ -46,8 +101,8 @@ def banner():
 <rect width="{W}" height="{H}" fill="url(#grid)" mask="url(#m)"/>
 <polygon points="{area}" fill="url(#ar)"/>
 <polyline points="{line}" fill="none" stroke="url(#ln)" stroke-width="1.6" stroke-linejoin="round"/>
-<g stroke="{BLUE}" stroke-opacity="0.35" stroke-width="1">{net}</g><g fill="{BLUE}" fill-opacity="0.8">{dots}</g>
-<g stroke="{VIOLET}" stroke-opacity="0.3" stroke-width="1">{lnet}</g><g fill="{VIOLET}" fill-opacity="0.8">{ldots}</g>
+{sphere(1195, 112, 68, BLUE, 40)}
+{sphere(92, 100, 56, VIOLET, 52, n=28, phase=1.2, tilt=-0.4)}
 <text x="640" y="112" text-anchor="middle" font-family="{MONO}" font-size="14" letter-spacing="7" fill="{BLUE}">ZULFIQAR ALI MIR</text>
 <text x="640" y="172" text-anchor="middle" font-family="{SANS}" font-size="43" font-weight="700" letter-spacing="3" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <rect x="590" y="196" width="100" height="2" rx="1" fill="url(#ln)"/>
