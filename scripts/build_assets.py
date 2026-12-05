@@ -234,9 +234,12 @@ def headers():
         (OUT / f"hdr-{key}.svg").write_text(outline(svg), encoding="utf-8")
 
 
-ABOUT = [
-    "My work spans machine learning and reinforcement learning for markets, large-language-model agents, computable general equilibrium modelling, and the web applications that put these tools in front of users.",
-    "Right now I am interested in three questions: how far reinforcement-learning agents can beat simple benchmarks once costs and survivorship bias are handled honestly, how agentic LLM systems can monitor financial filings, and how economy-wide models help explain shocks to import-dependent economies such as Pakistan's. I am also learning quantum computing with Qiskit.",
+ABOUT_INTRO = "Research prototypes that become working software: models, agents and analytics for markets and economies."
+ABOUT_ROWS = [
+    ("AI & MACHINE LEARNING", "Machine learning and large-language-model agents, such as a Gemini-powered monitor for sovereign wealth fund filings."),
+    ("QUANT FINANCE & RL", "Reinforcement-learning trading agents benchmarked honestly against simple baselines, with costs and survivorship bias handled explicitly."),
+    ("FINANCIAL ENGINEERING", "Computable general equilibrium modelling and network analysis of shocks to import-dependent economies such as Pakistan's."),
+    ("QUANTUM COMPUTING", "Learning quantum computing with Qiskit."),
 ]
 TECH = [
     ("PROGRAMMING", "#22D3EE", ["Python", "C++", "C", "JavaScript", "TypeScript", "Rust", "Solidity", "SQL"]),
@@ -261,13 +264,21 @@ def panels():
     # about
     body, y = '<rect x="28" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>', 56
     body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-0.3" fill="url(#rbw)">I build AI systems for finance and economics.</text>'
-    y += 36
-    for para in ABOUT:
-        for ln in wrap(para, SANS, 15.5, PW - 64):
-            body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="15.5" fill="#C3CCE6">{escape(ln)}</text>'
-            y += 26
-        y += 10
-    (OUT / "panel-about.svg").write_text(panel(y - 4, body, "About"), encoding="utf-8")
+    y += 30
+    for ln in wrap(ABOUT_INTRO, SANS, 15.5, PW - 64):
+        body += f'<text x="32" y="{y}" font-family="{SANS}" font-size="15.5" fill="#C3CCE6">{escape(ln)}</text>'
+        y += 25
+    y += 8
+    for label, text in ABOUT_ROWS:
+        lines = wrap(text, SANS, 14.5, PW - 300)
+        h = max(len(lines) * 22, 24)
+        body += f'<rect x="32" y="{y}" width="{PW - 64}" height="1" fill="#1B3350"/>'
+        body += f'<rect x="32" y="{y + 17}" width="3" height="{h - 4}" rx="1.5" fill="url(#b)"/>'
+        body += f'<text x="46" y="{y + 34}" font-family="{ORB}" font-size="19" letter-spacing="2" fill="#22D3EE">{escape(label)}</text>'
+        for i, ln in enumerate(lines):
+            body += f'<text x="276" y="{y + 32 + i * 22}" font-family="{SANS}" font-size="14.5" fill="#C3CCE6">{escape(ln)}</text>'
+        y += h + 24
+    (OUT / "panel-about.svg").write_text(panel(y + 4, body, "About: " + ABOUT_INTRO + " " + " ".join(f"{l}: {t}" for l, t in ABOUT_ROWS)), encoding="utf-8")
     # tech
     body, y = '<rect x="28" y="0" width="56" height="3" rx="1.5" fill="url(#b)"/>', 36
     for cat, col, items in TECH:
