@@ -74,8 +74,27 @@ def banner():
     pts = [(0, 262), (90, 248), (170, 258), (260, 226), (340, 238), (430, 205), (520, 222),
            (610, 186), (700, 204), (790, 168), (880, 190), (970, 150), (1060, 172), (1150, 130), (1280, 146)]
     pts = [(x, round(305 - (262 - y) * 0.3)) for x, y in pts]  # keep the series below the text
+    full = list(pts)
+    pts = [q for q in pts if q[0] <= 880]
     line = " ".join(f"{x},{y}" for x, y in pts)
-    area = f"0,{H} {line} {W},{H}"
+    area = f"0,{H} " + " ".join(f"{x},{y}" for x, y in full) + f" {W},{H}"
+    import random
+    rnd = random.Random(7)
+    candles = ""
+    prev = 270.0
+    for i in range(23):
+        x = 905 + i * 16.5
+        target = 305 - (x / 1280) * 40 * 1.0
+        close = prev + (target - prev) * 0.25 + rnd.uniform(-9, 9)
+        close = min(max(close, 252), 308)
+        hi = min(prev, close) - rnd.uniform(2, 8)
+        lo = max(prev, close) + rnd.uniform(2, 8)
+        up = close < prev
+        c = "#22D3EE" if up else "#F43F9E"
+        top, h = min(prev, close), max(abs(close - prev), 2)
+        candles += (f'<line x1="{x:.1f}" y1="{hi:.1f}" x2="{x:.1f}" y2="{lo:.1f}" stroke="{c}" stroke-opacity="0.7"/>'
+                    f'<rect x="{x - 4:.1f}" y="{top:.1f}" width="8" height="{h:.1f}" rx="1" fill="{c}" fill-opacity="0.75"/>')
+        prev = close
     nodes = [(1010, 40), (1090, 70), (1170, 38), (1235, 90), (1150, 102), (1060, 98)]
     edges = [(0, 1), (1, 2), (1, 4), (2, 3), (4, 5), (5, 0), (1, 5), (3, 4)]
     net = "".join(f'<line x1="{nodes[a][0]}" y1="{nodes[a][1]}" x2="{nodes[b][0]}" y2="{nodes[b][1]}"/>' for a, b in edges)
@@ -87,22 +106,28 @@ def banner():
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Zulfiqar Ali Mir: AI Engineer and Quantitative Researcher">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#02040A"/><stop offset="0.5" stop-color="#070B1F"/><stop offset="1" stop-color="#150B38"/></linearGradient>
-<radialGradient id="g1" cx="0.1" cy="0.15" r="0.7"><stop offset="0" stop-color="{BLUE}" stop-opacity="0.5"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
-<radialGradient id="g2" cx="0.92" cy="0.9" r="0.75"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.55"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient>
-<linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#C9D8FF"/><stop offset="1" stop-color="#C4B0FF"/></linearGradient>
-<linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset="0.5" stop-color="{BLUE}" stop-opacity="0.9"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0.9"/></linearGradient>
+<radialGradient id="g1" cx="0.06" cy="0.3" r="0.62"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.42"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="0.96" cy="0.45" r="0.66"><stop offset="0" stop-color="#F43F9E" stop-opacity="0.42"/><stop offset="1" stop-color="#F43F9E" stop-opacity="0"/></radialGradient>
+<radialGradient id="g3" cx="0.5" cy="1.05" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.35"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+<linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8CF0FF"/><stop offset="0.3" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFB3DC"/></linearGradient>
+<linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.25" stop-color="#4F8CFF"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="0.75" stop-color="#F43F9E"/><stop offset="1" stop-color="#FBBF24"/></linearGradient>
 <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.16"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></linearGradient>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8FA3FF" stroke-opacity="0.06" stroke-width="1"/></pattern>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.7" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <mask id="m"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
 </defs>
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
-<rect width="{W}" height="{H}" fill="url(#g1)"/><rect width="{W}" height="{H}" fill="url(#g2)"/>
+<rect width="{W}" height="{H}" fill="url(#g1)"/><rect width="{W}" height="{H}" fill="url(#g2)"/><rect width="{W}" height="{H}" fill="url(#g3)"/>
 <rect width="{W}" height="{H}" fill="url(#grid)" mask="url(#m)"/>
 <polygon points="{area}" fill="url(#ar)"/>
 <polyline points="{line}" fill="none" stroke="url(#ln)" stroke-width="1.6" stroke-linejoin="round"/>
-{sphere(1195, 112, 68, BLUE, 40)}
-{sphere(92, 100, 56, VIOLET, 52, n=28, phase=1.2, tilt=-0.4)}
+<g stroke-width="1.3">{candles}</g>
+{sphere(1195, 112, 68, "#F43F9E", 40)}
+{sphere(92, 100, 56, "#22D3EE", 52, n=28, phase=1.2, tilt=-0.4)}
+<text x="36" y="196" font-family="{MONO}" font-size="13" fill="#46C9E0">f(x) = σ(Wx + b)</text>
+<text x="36" y="216" font-family="{MONO}" font-size="13" fill="#46C9E0">attn = softmax(QK/√d)V</text>
+<text x="1244" y="196" text-anchor="end" font-family="{MONO}" font-size="13" fill="#F06CB0">dS = μS dt + σS dW</text>
+<text x="1244" y="216" text-anchor="end" font-family="{MONO}" font-size="13" fill="#F06CB0">|ψ⟩ = α|0⟩ + β|1⟩</text>
 <text x="640" y="112" text-anchor="middle" font-family="{MONO}" font-size="14" letter-spacing="7" fill="{BLUE}">ZULFIQAR ALI MIR</text>
 <text x="640" y="172" text-anchor="middle" font-family="{SANS}" font-size="43" font-weight="700" letter-spacing="3" fill="url(#ttl)">AI ENGINEER &amp; QUANTITATIVE RESEARCHER</text>
 <rect x="590" y="196" width="100" height="2" rx="1" fill="url(#ln)"/>
